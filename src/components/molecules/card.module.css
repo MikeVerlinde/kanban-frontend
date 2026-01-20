@@ -1,0 +1,23 @@
+.card {
+    display: grid;
+    grid-template-columns: 1fr max-content;
+    grid-template-rows: max-content 1fr max-content;
+    row-gap: 5px;
+}
+
+#title {
+    grid-area: 1 / 1 / 2 / 3;
+}
+
+#description {
+    grid-area: 2 / 1 / 3 / 3;
+}
+
+#priority {
+    grid-area: 3 / 2;
+}
+
+#assignee {
+    grid-area: 3 / 1;
+    align-self: center;
+}
