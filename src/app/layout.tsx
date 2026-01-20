@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Montserrat } from "next/font/google";
 import "./globals.css";
-import { NavBar } from "@/components/organisms/navBar.component";
+import { NavBar } from "@/src/components/organisms/navBar.component";
 
 const montserrat = Montserrat({
   variable: "--montserrat",
