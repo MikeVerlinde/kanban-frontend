@@ -4,6 +4,7 @@ import { Lane as TLane } from "@/src/dto/lane.dto"
 import { useDroppable } from "@dnd-kit/core"
 import { ReactNode } from "react"
 import { Text } from "../atoms/text.component"
+import styles from './lane.module.css'
 
 export const Lane = ({
     lane,
@@ -14,11 +15,11 @@ export const Lane = ({
 }) => {
 
     const {isOver, setNodeRef} = useDroppable({
-        id: lane.name
+        id: lane.id
     })
 
-    let className="bg-black rounded-[10px] h-[400px]"
-    if (isOver) className += " bg-orange"
+    let className="bg-black rounded-[10px] p-[4px]"
+    if (isOver) className += " border border-dashed border-orange"
 
     return (
         <div
@@ -26,11 +27,13 @@ export const Lane = ({
             className={className}
         >
             <div
-                className="py-[14px] px-[22px]"
+                className="py-[10px] px-[18px]"
             >
                 <Text type="label">{lane.name}</Text>
             </div>
-            {children}
+            <div className={styles.ticketContainer}>
+                {children}
+            </div>
         </div>
     )
 }
