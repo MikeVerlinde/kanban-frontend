@@ -6,6 +6,7 @@
   --color-layer-3: #202020;
   --color-blue-light: #00AFF0;
   --color-orange: #E64D24;
+  --color-error: #E62444;
   --color-gray: #808080;
   --color-white: #FFFFFF;
 }
@@ -16,6 +17,7 @@
   --color-layer-3: var(--color-layer-3);
   --color-blue-light: var(--color-blue-light);
   --color-orange: var(--color-orange);
+  --color-error: var(--color-error);
   --color-gray: var(--color-gray);
   --color-white: var(--color-white);
 }
