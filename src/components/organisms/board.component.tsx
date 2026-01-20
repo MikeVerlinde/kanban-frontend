@@ -1,24 +1,35 @@
 'use client'
 
-import { DndContext } from "@dnd-kit/core"
+import { DndContext, DragEndEvent } from "@dnd-kit/core"
 import { Lane } from "../molecules/lane.component"
 import { Card } from "../molecules/card.component"
-import { useState } from "react"
 import { Lane as TLane } from "@/src/dto/lane.dto"
 import styles from './board.module.css'
+import { Ticket } from "@/src/dto/ticket.dto"
+import { updateTicketAction } from "@/src/action/updateTicket.action"
+import { useBoardGateway } from "@/src/hooks/useBoardGateway"
 
 export const Board = ({
-    lanes
+    lanesFromServer,
+    ticketsFromServer,
 }: {
-    lanes: TLane[]
+    lanesFromServer: TLane[],
+    ticketsFromServer: Ticket[],
 }) => {
 
-    const card = <Card task={{ id: '1' }}/>
-    const [parentName, setParentName] = useState<string | null>(null)
+    const {
+        tickets,
+        lanes
+    } = useBoardGateway(ticketsFromServer, lanesFromServer)
 
-    const handleDragEnd = (event: any) => {
-        const { over } = event
-        setParentName(over ? over.id : null)
+    const handleDragEnd = async (event: DragEndEvent) => {
+        const { active, over } = event
+        if (!over) return
+
+        const ticketId: string = active.id.toString()
+        const laneId: string = over.id.toString()
+
+        await updateTicketAction(ticketId, laneId) 
     }
 
     return (
@@ -27,21 +38,14 @@ export const Board = ({
                 {
                     lanes.map(lane => {
                         return (
-                            <Lane lane={lane}>
-
+                            <Lane lane={lane} key={lane.id}>
+                                {
+                                    tickets.filter(t => t.laneId === lane.id).map(t => <Card ticket={t} key={t.id}/>)
+                                }
                             </Lane>
                         )
                     })
                 }
-                {/* <Lane lane={{ name: 'Ready' }}>
-                    {
-                        parentName === 'Ready' ? card : undefined
-                    }
-                </Lane>
-                <Lane lane={{ name: 'In progress' }}>
-                    {parentName === 'In progress' ? card : undefined}
-                </Lane> */}
-                {/* {!parentName ? card : undefined} */}
             </div>
         </DndContext>
     )
