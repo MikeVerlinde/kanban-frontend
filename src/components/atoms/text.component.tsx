@@ -4,7 +4,7 @@ export const Text = ({
     type,
     children
 }: {
-    type: 'title' | 'error' | 'label',
+    type: 'title' | 'error' | 'label' | 'body',
     children: ReactNode
 }) => {
 
@@ -23,6 +23,12 @@ export const Text = ({
     if (type === 'label') {
         return <p
             className="text-gray text-xs font-medium"
+        >{children}</p>
+    }
+
+    if (type === 'body') {
+        return <p 
+            className="text-white text-base font-medium"
         >{children}</p>
     }
 }
