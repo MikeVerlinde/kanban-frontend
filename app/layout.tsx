@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import { Montserrat } from "next/font/google";
 import "./globals.css";
+import { NavBar } from "@/components/organisms/navBar.component";
 
 const montserrat = Montserrat({
   variable: "--montserrat",
   subsets: ["latin"]
 })
-
 
 export const metadata: Metadata = {
   title: "Kanban",
@@ -23,6 +23,7 @@ export default function RootLayout({
       <body
         className={`${montserrat.variable} antialiased`}
       >
+        <NavBar/>
         {children}
       </body>
     </html>
