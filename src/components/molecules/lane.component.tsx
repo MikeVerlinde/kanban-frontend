@@ -18,7 +18,7 @@ export const Lane = ({
         id: lane.id
     })
 
-    let className="bg-black rounded-[10px] p-[4px]"
+    let className="bg-black rounded-[10px] min-h-[183px] p-[4px]"
     if (isOver) className += " border border-dashed border-orange"
 
     return (

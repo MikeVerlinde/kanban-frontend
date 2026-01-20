@@ -3,3 +3,10 @@
     grid-template-columns: 1fr max-content;
     align-items: center;
 }
+
+@media only screen and (max-width: 768px) {
+    #header {
+        grid-template-columns: 1fr;
+        row-gap: 10px;
+    }
+}
