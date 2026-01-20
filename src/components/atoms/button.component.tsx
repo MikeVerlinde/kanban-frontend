@@ -13,7 +13,7 @@ export const Button = ({
     ...rest
 }: Props) => {
 
-    let className: string = "px-[17px] py-[10px] rounded-[5px] font-semibold"
+    let className: string = "px-[17px] py-[10px] rounded-[5px] font-semibold hover:cursor-pointer"
     if (color === 'primary') className += ' bg-blue-light text-black'
     if (color === 'secondary') className += ' bg-layer-3 text-white'
 
