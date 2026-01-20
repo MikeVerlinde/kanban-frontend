@@ -15,7 +15,7 @@ export const Modal = ({
 
     return (
         <div
-            className="grid items-center justify-items-center fixed top-0 left-0 w-full h-screen backdrop-blur-sm hover:cursor-pointer"
+            className="z-999999 grid items-center justify-items-center fixed top-0 left-0 w-full h-screen backdrop-blur-sm hover:cursor-pointer"
             onClick={() => setIsOpen(false)}
         >
             <div
