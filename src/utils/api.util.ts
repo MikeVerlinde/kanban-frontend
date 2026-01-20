@@ -1,9 +1,5 @@
 import { ReadonlyRequestCookies } from "next/dist/server/web/spec-extension/adapters/request-cookies"
 
-if (!process.env.NEXT_PUBLIC_API_BASE_URL) {
-    throw new Error('ENV variables incomplete.')
-}
-
 type Init = Omit<RequestInit, 'body'> & {
     params?: { [key: string]: any },
     body?: { [key: string]: string | number | boolean | null | undefined | Object },
@@ -29,7 +25,7 @@ const request = async (
     if (init)({ body, params, cookieStore, ...rest } = init)
 
     // URL
-    let url: string = `${process.env.NEXT_PUBLIC_API_BASE_URL}${route}`
+    let url: string = `http://localhost:4000${route}`
 
     // Add query paramters
     if (params) {
